@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>АМБРА — Ювелирный дом. Свет, застывший в материи.</title>
+<meta name="description" content="АМБРА — ювелирный дом, где каждое изделие рождается на пересечении света, камня и времени. Коллекции Aurora, Eclipse, Infinity, Nova, Legacy, Opal, Noir.">
+
+<!-- Open Graph -->
+<meta property="og:title" content="АМБРА — Свет, застывший в материи">
+<meta property="og:description" content="Ювелирный дом АМБРА. Коллекции высокого ювелирного искусства, созданные вручную.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="/assets/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Preload critical assets -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="ambra.css">
+
+<!-- Organization Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "АМБРА",
+  "alternateName": "AMBRA",
+  "description": "Ювелирный дом высокого ювелирного искусства",
+  "url": "https://ambra-jewelry.ru",
+  "sameAs": []
+}
+</script>
+
+<!-- LocalBusiness Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "JewelryStore",
+  "name": "АМБРА",
+  "image": "/assets/boutique-exterior.jpg",
+  "priceRange": "₽₽₽₽",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Москва",
+    "addressCountry": "RU"
+  }
+}
+</script>
+
+<!-- Breadcrumb Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://ambra-jewelry.ru"}
+  ]
+}
+</script>
+
+<!-- FAQ Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Как записаться на персональную примерку в АМБРА?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Запись доступна через раздел «Бутик» на сайте или по телефону бутика."}
+    },
+    {
+      "@type": "Question",
+      "name": "Изготавливает ли АМБРА украшения на заказ?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Да, раздел «Индивидуальное изготовление» описывает полный процесс — от эскиза до готового изделия."}
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- Cursor light trail canvas -->
+<canvas id="cursor-canvas" aria-hidden="true"></canvas>
+
+<!-- Skip link for accessibility -->
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+
+<!-- Preloader -->
+<div id="preloader" aria-hidden="true">
+  <div class="preloader__mark">АМБРА</div>
+  <div class="preloader__line"><span></span></div>
+</div>
+
+<!-- Fixed navigation -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="#hero" class="nav__mark">АМБРА</a>
+    <nav class="nav__links" aria-label="Основная навигация">
+      <a href="#philosophy">Философия</a>
+      <a href="#collections">Коллекции</a>
+      <a href="#craft">Мастерство</a>
+      <a href="#boutique">Бутик</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    
+    <button class="nav__burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <nav aria-label="Мобильная навигация">
+    <a href="#philosophy">Философия</a>
+    <a href="#collections">Коллекции</a>
+    <a href="#craft">Мастерство</a>
+    <a href="#materials">Материалы</a>
+    <a href="#atelier">Индивидуальный заказ</a>
+    <a href="#gallery">Галерея</a>
+    <a href="#boutique">Бутик</a>
+    
+  </nav>
+</div>
+
+<main id="main">
+
+  <!-- ============ 1. HERO ============ -->
+  <section class="hero" id="hero" aria-label="Главный экран">
+    <!-- Слой 0: фон, двигается медленнее всего — создаёт ощущение дальнего плана -->
+    <div class="hero__media hero__media--back" data-parallax-layer="0.05">
+      <!-- Замените на фото/видео интерьера, текстуры камня или размытого света на заднем плане -->
+      <img data-media="hero-backdrop" src="" alt="" class="hero__image hero__image--backdrop" loading="eager" aria-hidden="true">
+    </div>
+
+    <!-- Слой 1: само украшение — главный визуальный якорь, средняя скорость -->
+    <div class="hero__media hero__media--object" data-parallax-layer="0.16">
+      <!-- Замените на видео (предпочтительно, MP4/WebM с loop) или фото украшения на прозрачном/тёмном фоне.
+           Формат: вертикальный кадр, украшение занимает ~30% кадра по центру или чуть смещено, 70% — пустое пространство. -->
+      <video data-media="hero-main-video" class="hero__object" autoplay muted loop playsinline poster="">
+        <source data-media="hero-main-video-src" src="" type="video/mp4">
+      </video>
+      <img data-media="hero-main" src="img/1.jpg" alt="Украшение АМБРА, парящее в темноте" class="hero__object hero__object--fallback" loading="eager" fetchpriority="high">
+    </div>
+
+    <!-- Слой 2: блик/частицы света — двигается быстрее всех, ближний план -->
+    <div class="hero__media hero__media--glint" data-parallax-layer="0.32" aria-hidden="true">
+      <div class="hero__glint"></div>
+    </div>
+
+    <div class="hero__glow" aria-hidden="true"></div>
+
+    <div class="hero__content">
+      <p class="eyebrow hero__eyebrow" data-reveal>Ювелирный дом АМБРА</p>
+      <h1 class="hero__title" data-reveal-lines>Свет,<br>превращённый<br>в&nbsp;искусство.</h1>
+      <p class="hero__subtitle" data-reveal>Коллекции, созданные для тех, кто видит больше, чем украшение.</p>
+      <div class="hero__actions" data-reveal>
+        
+        <a href="#collections" class="btn btn--solid magnetic">Исследовать коллекцию</a>
+      </div>
+    </div>
+
+    
+  </section>
+
+  <!-- ============ 2. ФИЛОСОФИЯ БРЕНДА ============ -->
+  <section class="philosophy" id="philosophy" aria-label="Философия бренда">
+    <div class="philosophy__intro">
+      <p class="eyebrow" data-reveal>Философия</p>
+      <h2 class="section-title" data-reveal-lines>Мы не добавляем блеск.<br>Мы его освобождаем.</h2>
+    </div>
+
+    <div class="philosophy__triptych">
+      <article class="philosophy__panel glass-panel" data-tilt>
+        <div class="philosophy__panel-media">
+          <img data-media="philosophy-sketch" src="img/2.jpg" alt="Эскиз украшения от руки" loading="lazy">
+        </div>
+        <h3>Замысел</h3>
+        <p>Каждое изделие начинается не с камня, а с чувства, которое оно должно вызвать.</p>
+      </article>
+
+      <article class="philosophy__panel glass-panel" data-tilt>
+        <div class="philosophy__panel-media">
+          <img data-media="philosophy-hands" src="img/3.png" alt="Руки мастера за работой" loading="lazy">
+        </div>
+        <h3>Материя</h3>
+        <p>Металл помнит форму рук, которые его держали. Мы работаем так, чтобы это было заметно.</p>
+      </article>
+
+      <article class="philosophy__panel glass-panel" data-tilt>
+        <div class="philosophy__panel-media">
+          <img data-media="philosophy-light" src="img/4.png" alt="Игра света на огранённом камне" loading="lazy">
+        </div>
+        <h3>Время</h3>
+        <p>Некоторые изделия занимают недели. Другие — годы. Мы не торопим ни одно из них.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 3. КОЛЛЕКЦИИ ============ -->
+  <section class="collections" id="collections" aria-label="Коллекции">
+    <div class="collections__header">
+      <p class="eyebrow" data-reveal>Коллекции</p>
+      <h2 class="section-title" data-reveal-lines>Семь миров.<br>Один источник света.</h2>
+    </div>
+
+    <div class="collections__drift" id="collections-drift">
+      <!-- data-size задаёт "музейный вес" карточки: large — центральный экспонат зала,
+           medium — стандартная развеска, small — периферийная деталь.
+           Не порядок важности по продажам, а композиционная иерархия при первом взгляде. -->
+      <article class="collection-card" data-collection="aurora" data-size="large" data-parallax-layer="0.08" data-reveal>
+        <div class="collection-card__media">
+          <img data-media="collection-aurora" src="img/5.jpg" alt="Коллекция Aurora" loading="lazy">
+        </div>
+        <div class="collection-card__text">
+          <span class="collection-card__index">Aurora</span>
+          <p>Рассвет, застывший в платине.</p>
+        </div>
+      </article>
+
+      <article class="collection-card" data-collection="eclipse" data-size="medium" data-parallax-layer="0.12" data-reveal>
+        <div class="collection-card__media">
+          <img data-media="collection-eclipse" src="img/28.jpg" alt="Коллекция Eclipse" loading="lazy">
+        </div>
+        <div class="collection-card__text">
+          <span class="collection-card__index">Eclipse</span>
+          <p>Тьма как форма, не как отсутствие.</p>
+        </div>
+      </article>
+
+      <article class="collection-card" data-collection="infinity" data-size="small" data-parallax-layer="0.06" data-reveal>
+        <div class="collection-card__media">
+          <img data-media="collection-infinity" src="img/29.jpg" alt="Коллекция Infinity" loading="lazy">
+        </div>
+        <div class="collection-card__text">
+          <span class="collection-card__index">Infinity</span>
+          <p>Линия, у которой нет конца — только продолжение.</p>
+        </div>
+      </article>
+
+      <article class="collection-card" data-collection="nova" data-size="medium" data-parallax-layer="0.14" data-reveal>
+        <div class="collection-card__media">
+          <img data-media="collection-nova" src="img/30.jpg" alt="Коллекция Nova" loading="lazy">
+        </div>
+        <div class="collection-card__text">
+          <span class="collection-card__index">Nova</span>
+          <p>Вспышка, которую носят каждый день.</p>
+        </div>
+      </article>
+
+      <article class="collection-card" data-collection="legacy" data-size="large" data-parallax-layer="0.09" data-reveal>
+        <div class="collection-card__media">
+          <img data-media="collection-legacy" src="img/31.jpg" alt="Коллекция Legacy" loading="lazy">
+        </div>
+        <div class="collection-card__text">
+          <span class="collection-card__index">Legacy</span>
+          <p>То, что переходит дальше, чем одно поколение.</p>
+        </div>
+      </article>
+
+      <article class="collection-card" data-collection="opal" data-size="small" data-parallax-layer="0.11" data-reveal>
+        <div class="collection-card__media">
+          <img data-media="collection-opal" src="img/32.jpg" alt="Коллекция Opal" loading="lazy">
+        </div>
+        <div class="collection-card__text">
+          <span class="collection-card__index">Opal</span>
+          <p>Цвет, который меняет решение в зависимости от угла.</p>
+        </div>
+      </article>
+
+      <article class="collection-card" data-collection="noir" data-size="medium" data-parallax-layer="0.07" data-reveal>
+        <div class="collection-card__media">
+          <img data-media="collection-noir" src="img/33.jpg" alt="Коллекция Noir" loading="lazy">
+        </div>
+        <div class="collection-card__text">
+          <span class="collection-card__index">Noir</span>
+          <p>Чёрное золото. Тишина, которая говорит громче.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 4. ИСКУССТВО СОЗДАНИЯ ============ -->
+  <section class="craft" id="craft" aria-label="Искусство создания">
+    <div class="craft__header">
+      <p class="eyebrow" data-reveal>Мастерство</p>
+      <h2 class="section-title" data-reveal-lines>От эскиза<br>до дыхания на коже.</h2>
+    </div>
+
+    <div class="craft__reel">
+      <div class="craft__frame" data-craft-step="1">
+        <img data-media="craft-sketch" src="img/6.jpg" alt="Эскиз будущего украшения" loading="lazy">
+        <span class="craft__frame-label">Эскиз</span>
+      </div>
+      <div class="craft__frame" data-craft-step="2">
+        <img data-media="craft-render" src="img/7.jpg" alt="3D-рендер изделия" loading="lazy">
+        <span class="craft__frame-label">Рендер</span>
+      </div>
+      <div class="craft__frame" data-craft-step="3">
+        <img data-media="craft-stones" src="img/8.jpg" alt="Подбор камней" loading="lazy">
+        <span class="craft__frame-label">Камни</span>
+      </div>
+      <div class="craft__frame" data-craft-step="4">
+        <img data-media="craft-cutting" src="img/9.jpg" alt="Огранка камня" loading="lazy">
+        <span class="craft__frame-label">Огранка</span>
+      </div>
+      <div class="craft__frame" data-craft-step="5">
+        <img data-media="craft-polish" src="img/10.jpg" alt="Ручная полировка" loading="lazy">
+        <span class="craft__frame-label">Полировка</span>
+      </div>
+      <div class="craft__frame" data-craft-step="6">
+        <img data-media="craft-master" src="img/11.jpg" alt="Мастер за финальной работой" loading="lazy">
+        <span class="craft__frame-label">Мастер</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. ИЗБРАННЫЕ ИЗДЕЛИЯ ============ -->
+  <section class="featured" id="featured" aria-label="Избранные изделия">
+    <div class="featured__header">
+      <p class="eyebrow" data-reveal>Экспозиция</p>
+      <h2 class="section-title" data-reveal-lines>Три изделия.<br>Три причины остановиться.</h2>
+    </div>
+
+    <div class="featured__exhibit" id="exhibit-1">
+      <div class="featured__pedestal">
+        <img data-media="featured-ring-1" src="img/12.jpg" alt="Кольцо Aurora Solitaire" class="featured__object" loading="lazy" itemscope itemtype="https://schema.org/Product">
+      </div>
+      <div class="featured__label glass-panel">
+        <span class="featured__number">01</span>
+        <h3 itemprop="name">Aurora Solitaire</h3>
+        <p itemprop="description">Один камень. Одна линия света. Ничего лишнего между ними.</p>
+        <span class="featured__meta">Платина 950 · Бриллиант огранки «Кушон»</span>
+      </div>
+    </div>
+
+    <div class="featured__exhibit" id="exhibit-2">
+      <div class="featured__pedestal">
+        <img data-media="featured-necklace-1" src="img/13.jpg" alt="Колье Eclipse Line" class="featured__object" loading="lazy" itemscope itemtype="https://schema.org/Product">
+      </div>
+      <div class="featured__label glass-panel">
+        <span class="featured__number">02</span>
+        <h3 itemprop="name">Eclipse Line</h3>
+        <p itemprop="description">Колье, повторяющее не форму шеи, а траекторию взгляда.</p>
+        <span class="featured__meta">Чёрное золото 18К · Чёрные бриллианты</span>
+      </div>
+    </div>
+
+    <div class="featured__exhibit" id="exhibit-3">
+      <div class="featured__pedestal">
+        <img data-media="featured-earrings-1" src="img/14.jpg" alt="Серьги Nova Drop" class="featured__object" loading="lazy" itemscope itemtype="https://schema.org/Product">
+      </div>
+      <div class="featured__label glass-panel">
+        <span class="featured__number">03</span>
+        <h3 itemprop="name">Nova Drop</h3>
+        <p itemprop="description">Капля, которая не падает — застыла в момент, когда свет её поймал.</p>
+        <span class="featured__meta">Белое золото 18К · Сапфиры padparadscha</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. МАТЕРИАЛЫ ============ -->
+  <section class="materials" id="materials" aria-label="Материалы">
+    <div class="materials__header">
+      <p class="eyebrow" data-reveal>Материя</p>
+      <h2 class="section-title" data-reveal-lines>То, из чего сделан свет.</h2>
+    </div>
+
+    <div class="materials__grid">
+      <div class="material-tile" data-material="gold">
+        <img data-media="material-gold" src="img/15.jpg" alt="Золото, макросъёмка" loading="lazy">
+        <span>Золото</span>
+      </div>
+      <div class="material-tile" data-material="platinum">
+        <img data-media="material-platinum" src="img/16.jpg" alt="Платина, макросъёмка" loading="lazy">
+        <span>Платина</span>
+      </div>
+      <div class="material-tile" data-material="diamond">
+        <img data-media="material-diamond" src="img/17.jpg" alt="Бриллиант, макросъёмка" loading="lazy">
+        <span>Бриллианты</span>
+      </div>
+      <div class="material-tile" data-material="sapphire">
+        <img data-media="material-sapphire" src="img/18.jpg" alt="Сапфир, макросъёмка" loading="lazy">
+        <span>Сапфиры</span>
+      </div>
+      <div class="material-tile" data-material="emerald">
+        <img data-media="material-emerald" src="img/19.jpg" alt="Изумруд, макросъёмка" loading="lazy">
+        <span>Изумруды</span>
+      </div>
+      <div class="material-tile" data-material="rare">
+        <img data-media="material-rare" src="img/20.jpg" alt="Редкий камень, макросъёмка" loading="lazy">
+        <span>Редкие камни</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7. ИНДИВИДУАЛЬНОЕ ИЗГОТОВЛЕНИЕ ============ -->
+  <section class="atelier" id="atelier" aria-label="Индивидуальное изготовление">
+    <div class="atelier__content">
+      <p class="eyebrow" data-reveal>Ателье</p>
+      <h2 class="section-title" data-reveal-lines>Украшение,<br>у которого нет копии.</h2>
+      <p class="atelier__lead" data-reveal>От первого разговора до изделия на вашей руке — путь, который мы проходим вместе.</p>
+
+      <ol class="atelier__steps">
+        <li data-reveal>
+          <span class="atelier__step-num">01</span>
+          <div>
+            <h3>Разговор</h3>
+            <p>Мы слушаем историю, которую должно рассказывать украшение.</p>
+          </div>
+        </li>
+        <li data-reveal>
+          <span class="atelier__step-num">02</span>
+          <div>
+            <h3>3D-модель</h3>
+            <p>Замысел становится формой, которую можно увидеть и изменить.</p>
+          </div>
+        </li>
+        <li data-reveal>
+          <span class="atelier__step-num">03</span>
+          <div>
+            <h3>Камни</h3>
+            <p>Каждый камень подбирается лично — под свет, под руку, под характер.</p>
+          </div>
+        </li>
+        <li data-reveal>
+          <span class="atelier__step-num">04</span>
+          <div>
+            <h3>Ручная работа</h3>
+            <p>Финал всегда делают руки, а не станок.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+    <div class="atelier__media" data-parallax-layer="0.1">
+      <img data-media="atelier-3d" src="img/21.png" alt="3D-моделирование украшения" loading="lazy">
+    </div>
+  </section>
+
+  <!-- ============ 8. ГАЛЕРЕЯ ============ -->
+  <section class="gallery" id="gallery" aria-label="Галерея">
+    <div class="gallery__header">
+      <p class="eyebrow" data-reveal>Галерея</p>
+    </div>
+    <div class="gallery__strip" id="gallery-strip">
+      <figure class="gallery__frame"><img data-media="gallery-1" src="img/22.jpg" alt="Editorial-съёмка 1" loading="lazy"></figure>
+      <figure class="gallery__frame"><img data-media="gallery-2" src="img/23.jpg" alt="Editorial-съёмка 2" loading="lazy"></figure>
+      <figure class="gallery__frame"><img data-media="gallery-3" src="img/24.jpg" alt="Editorial-съёмка 3" loading="lazy"></figure>
+      <figure class="gallery__frame"><img data-media="gallery-4" src="img/25.jpg" alt="Editorial-съёмка 4" loading="lazy"></figure>
+      <figure class="gallery__frame"><img data-media="gallery-5" src="img/26.jpg" alt="Editorial-съёмка 5" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <!-- ============ 9. ОТЗЫВЫ КЛИЕНТОВ ============ -->
+  <section class="testimonials" id="testimonials" aria-label="Отзывы клиентов">
+    <div class="testimonials__header">
+      <p class="eyebrow" data-reveal>Голоса</p>
+      <h2 class="section-title" data-reveal-lines>Что остаётся,<br>когда украшение снято.</h2>
+    </div>
+
+    <div class="testimonials__pages" id="testimonials-pages">
+      <article class="testimonial-page glass-panel">
+        <p class="testimonial-page__quote">«Я надела кольцо на встречу и забыла о нём — а потом ловила себя на том, что смотрю на руку весь день».</p>
+        <span class="testimonial-page__author">Е. В., Москва</span>
+      </article>
+      <article class="testimonial-page glass-panel">
+        <p class="testimonial-page__quote">«Мастер задавал вопросы, которых я не ожидала. В итоге получилось украшение, которое действительно про меня».</p>
+        <span class="testimonial-page__author">А. К., Санкт-Петербург</span>
+      </article>
+      <article class="testimonial-page glass-panel">
+        <p class="testimonial-page__quote">«Я пришла за подарком жене. Осталась на два часа, потому что не могла перестать разглядывать коллекцию Noir».</p>
+        <span class="testimonial-page__author">Д. С., Москва</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 10. БУТИК ============ -->
+  <section class="boutique" id="boutique" aria-label="Бутик">
+    <div class="boutique__content">
+      <p class="eyebrow" data-reveal>Бутик</p>
+      <h2 class="section-title" data-reveal-lines>Приходите увидеть.<br>Не только купить.</h2>
+      <p class="boutique__address">Москва, Тверская 1<br>Ежедневно, 11:00–21:00</p>
+      
+    </div>
+    <div class="boutique__media" data-parallax-layer="0.1">
+      <img data-media="boutique-interior" src="img/27.png" alt="Интерьер бутика АМБРА" loading="lazy">
+    </div>
+  </section>
+
+  <!-- ============ 11. ФИНАЛЬНЫЙ CTA ============ -->
+  <section class="finale" id="finale" aria-label="Заключение">
+    <div class="finale__glow" aria-hidden="true"></div>
+    <p class="eyebrow" data-reveal>АМБРА</p>
+    <h2 class="finale__title" data-reveal-lines>Украшения,<br>которые становятся<br>частью вашей истории.</h2>
+    <a href="#boutique" class="btn btn--ghost magnetic">Начать свою историю</a>
+  </section>
+
+  <!-- ============ 12. КОНТАКТЫ И ЗАПИСЬ ============ -->
+  
+
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <span class="footer__mark">АМБРА</span>
+    <nav aria-label="Футер-навигация">
+      <a href="#philosophy">Философия</a>
+      <a href="#collections">Коллекции</a>
+      <a href="#boutique">Бутик</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <span class="footer__contacts">
+      <a href="tel:+74950000000">+7 (495) 000-00-00</a>
+      <a href="mailto:hello@ambra-jewelry.ru">hello@ambra-jewelry.ru</a>
+    </span>
+    <span class="footer__copy">© 2026 АМБРА</span>
+  </div>
+</footer>
+
+<script src="ambra.js" defer></script>
+</body>
+</html>
